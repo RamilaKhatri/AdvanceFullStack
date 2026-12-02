@@ -109,7 +109,7 @@
                                 </td>
                                 <td>
                                     @if($student->date_of_birth)
-                                        {{ \Illuminate\Support\Carbon::parse($student->date_of_birth)->format('M d, Y') }}
+                                        {{ $student->date_of_birth->format('M d, Y') }}
                                     @else
                                         <span class="muted">Not provided</span>
                                     @endif

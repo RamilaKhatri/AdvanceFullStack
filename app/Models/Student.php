@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 
 class Student extends Model
@@ -13,4 +14,15 @@ class Student extends Model
         'address',
         'date_of_birth',
     ];
+
+    protected $casts = [
+        'date_of_birth' => 'date',
+    ];
+
+    protected function age(): Attribute
+    {
+        return Attribute::make(
+            get: fn (): ?int => $this->date_of_birth?->age,
+        );
+    }
 }

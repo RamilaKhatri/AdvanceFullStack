@@ -51,9 +51,18 @@
                 <div class="detail-item">
                     <small>Date of Birth</small>
                     @if($student->date_of_birth)
-                        <strong>{{ \Illuminate\Support\Carbon::parse($student->date_of_birth)->format('F d, Y') }}</strong>
+                        <strong>{{ $student->date_of_birth->format('F d, Y') }}</strong>
                     @else
                         <span class="empty">Not provided</span>
+                    @endif
+                </div>
+
+                <div class="detail-item">
+                    <small>Age</small>
+                    @if($student->age !== null)
+                        <strong>{{ $student->age }} {{ \Illuminate\Support\Str::plural('year', $student->age) }}</strong>
+                    @else
+                        <span class="empty">Not available</span>
                     @endif
                 </div>
 

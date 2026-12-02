@@ -21,6 +21,8 @@
         </div>
     </div>
 
+    @include('partials.errors')
+
     <form action="{{ route('students.update', $student) }}" method="POST" class="form-card">
         @csrf
         @method('PUT')
@@ -56,7 +58,7 @@
 
                 <div class="form-group">
                     <label for="date_of_birth">Date of Birth</label>
-                    <input type="date" id="date_of_birth" name="date_of_birth" class="form-control @error('date_of_birth') is-invalid @enderror" value="{{ old('date_of_birth', $student->date_of_birth ? \Illuminate\Support\Carbon::parse($student->date_of_birth)->format('Y-m-d') : '') }}" max="{{ date('Y-m-d') }}">
+                    <input type="date" id="date_of_birth" name="date_of_birth" class="form-control @error('date_of_birth') is-invalid @enderror" value="{{ old('date_of_birth', $student->date_of_birth?->format('Y-m-d')) }}" max="{{ date('Y-m-d') }}">
                     @error('date_of_birth')
                         <span class="error-text">{{ $message }}</span>
                     @enderror

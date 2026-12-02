@@ -2,68 +2,53 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreCourseRequest;
+use App\Http\Requests\UpdateCourseRequest;
 use App\Models\Course;
-use Illuminate\Http\Request;
+use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
 
 class CourseController extends Controller
 {
-    public function index()
+    public function index(): View
     {
         $courses = Course::all();
 
         return view('courses.index', compact('courses'));
     }
 
-    public function create()
+    public function create(): View
     {
         return view('courses.create');
     }
 
-    public function store(Request $request)
+    public function store(StoreCourseRequest $request): RedirectResponse
     {
-        $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'description' => 'nullable|string|max:1000',
-            'duration' => 'required|integer|min:1',
-            'fee' => 'required|numeric|min:0',
-            'difficulty' => 'required|in:Easy,Medium,Hard',
-            'is_active' => 'required|boolean',
-        ]);
-
-        Course::create($validated);
+        Course::create($request->validated());
 
         return redirect()->route('courses.index')
             ->with('success', 'Course added successfully!');
     }
 
-    public function show(Course $course)
+    public function show(Course $course): View
     {
         return view('courses.show', compact('course'));
     }
 
-    public function edit(Course $course)
+    public function edit(Course $course): View
     {
         return view('courses.edit', compact('course'));
     }
 
-    public function update(Request $request, Course $course)
+    public function update(UpdateCourseRequest $request, Course $course): RedirectResponse
     {
-        $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'description' => 'nullable|string|max:1000',
-            'duration' => 'required|integer|min:1',
-            'fee' => 'required|numeric|min:0',
-            'difficulty' => 'required|in:Easy,Medium,Hard',
-            'is_active' => 'required|boolean',
-        ]);
-
-        $course->update($validated);
+        $course->update($request->validated());
 
         return redirect()->route('courses.index')
             ->with('success', 'Course updated successfully!');
     }
 
-    public function destroy(Course $course)
+    public function destroy(Course $course): RedirectResponse
     {
         $course->delete();
 

@@ -17,6 +17,8 @@
         </div>
     </div>
 
+    @include('partials.errors')
+
     <form action="{{ route('courses.store') }}" method="POST" class="form-card">
         @csrf
 
@@ -71,11 +73,12 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="is_active">Status <span>*</span></label>
-                    <select id="is_active" name="is_active" class="form-control @error('is_active') is-invalid @enderror" required>
-                        <option value="1" {{ old('is_active', '1') === '1' ? 'selected' : '' }}>Active</option>
-                        <option value="0" {{ old('is_active') === '0' ? 'selected' : '' }}>Inactive</option>
-                    </select>
+                    <label>Status</label>
+                    <input type="hidden" name="is_active" value="0">
+                    <div class="checkbox-field">
+                        <input type="checkbox" id="is_active" name="is_active" value="1" {{ old('is_active', '1') == '1' ? 'checked' : '' }}>
+                        <label for="is_active">Active course</label>
+                    </div>
                     @error('is_active')
                         <span class="error-text">{{ $message }}</span>
                     @enderror

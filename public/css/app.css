@@ -1414,3 +1414,46 @@ select.form-control {
         width: 100%;
     }
 }
+
+/* ============ CHECKBOX FIELD ============ */
+
+.checkbox-field {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 2px;
+}
+
+.checkbox-field input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.checkbox-field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+}
+
+/* ============ VALIDATION ERROR SUMMARY ============ */
+
+.alert-error {
+    align-items: flex-start;
+}
+
+.alert-error ul {
+    margin: 6px 0 0;
+    padding-left: 18px;
+    list-style: disc;
+    display: grid;
+    gap: 4px;
+}
+
+.alert-error strong {
+    font-weight: 800;
+}
