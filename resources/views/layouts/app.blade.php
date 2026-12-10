@@ -68,13 +68,7 @@
                 </div>
             </div>
             <div class="topbar-right">
-                <div class="admin-chip">
-                    <span class="admin-avatar">A</span>
-                    <div class="admin-meta">
-                        <strong>Administrator</strong>
-                        <small>Management Panel</small>
-                    </div>
-                </div>
+                <x-navbar />
             </div>
         </header>
 

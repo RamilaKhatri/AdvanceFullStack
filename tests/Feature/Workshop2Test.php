@@ -2,10 +2,15 @@
 
 use App\Models\Course;
 use App\Models\Student;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 
 uses(RefreshDatabase::class);
+
+beforeEach(function () {
+    $this->actingAs(User::factory()->create());
+});
 
 function workshop2Student(array $overrides = []): Student
 {
@@ -20,7 +25,7 @@ function workshop2Student(array $overrides = []): Student
 
 function workshop2Course(array $overrides = []): Course
 {
-    return Course::create(array_merge([
+    return auth()->user()->courses()->create(array_merge([
         'name' => 'Advanced Web Development',
         'description' => 'A practical course covering modern full stack development.',
         'duration' => 12,
