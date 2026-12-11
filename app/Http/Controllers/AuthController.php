@@ -36,7 +36,7 @@ class AuthController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect()->route('courses.index')
+        return redirect()->route('dashboard')
             ->with('success', 'Welcome, '.$user->name.'! Your account has been created.');
     }
 
@@ -66,7 +66,7 @@ class AuthController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('courses.index'))
+        return redirect()->intended(route('dashboard'))
             ->with('success', 'Welcome back, '.Auth::user()->name.'!');
     }
 

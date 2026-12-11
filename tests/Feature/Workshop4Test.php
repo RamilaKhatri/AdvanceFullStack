@@ -25,8 +25,8 @@ test('guests cannot access protected student and course routes', function () {
     $this->get(route('courses.index'))->assertRedirect(route('login'));
 });
 
-test('the home page stays publicly accessible', function () {
-    $this->get('/')->assertRedirect(route('students.index'));
+test('the home page redirects guests to the login page', function () {
+    $this->get('/')->assertRedirect(route('login'));
 });
 
 test('a new user can register and receives the user role', function () {
@@ -35,7 +35,7 @@ test('a new user can register and receives the user role', function () {
         'email' => 'new@example.com',
         'password' => 'Password123',
         'password_confirmation' => 'Password123',
-    ])->assertRedirect(route('courses.index'));
+    ])->assertRedirect(route('dashboard'));
 
     $this->assertAuthenticated();
 
@@ -84,7 +84,7 @@ test('a user can log in with valid credentials', function () {
     $this->post(route('login'), [
         'email' => $user->email,
         'password' => 'Password123',
-    ])->assertRedirect(route('courses.index'));
+    ])->assertRedirect(route('dashboard'));
 
     $this->assertAuthenticatedAs($user);
 });
@@ -252,8 +252,8 @@ test('the login and register pages render for guests', function () {
 test('authenticated users are redirected away from the auth pages', function () {
     $this->actingAs(User::factory()->create());
 
-    $this->get(route('login'))->assertRedirect('/');
-    $this->get(route('register'))->assertRedirect('/');
+    $this->get(route('login'))->assertRedirect(route('dashboard'));
+    $this->get(route('register'))->assertRedirect(route('dashboard'));
 });
 
 test('the navbar shows the authenticated user and a logout control', function () {

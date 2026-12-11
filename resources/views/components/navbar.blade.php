@@ -1,17 +1,20 @@
 <nav class="topbar-nav" aria-label="Primary navigation">
     @auth
-        <a href="{{ route('students.index') }}" class="topbar-link {{ request()->routeIs('students.*') ? 'active' : '' }}">
-            Students
+        <a href="{{ route('dashboard') }}" class="topbar-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">
+            Dashboard
         </a>
         <a href="{{ route('courses.index') }}" class="topbar-link {{ request()->routeIs('courses.*') ? 'active' : '' }}">
             Courses
         </a>
-    @else
-        <a href="{{ route('login') }}" class="topbar-link {{ request()->routeIs('login') ? 'active' : '' }}">
-            Login
+        <a href="{{ route('students.index') }}" class="topbar-link {{ request()->routeIs('students.*') ? 'active' : '' }}">
+            Students
         </a>
+    @else
         <a href="{{ route('register') }}" class="topbar-link {{ request()->routeIs('register') ? 'active' : '' }}">
             Register
+        </a>
+        <a href="{{ route('login') }}" class="topbar-link {{ request()->routeIs('login') ? 'active' : '' }}">
+            Login
         </a>
     @endauth
 </nav>
