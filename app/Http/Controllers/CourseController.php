@@ -6,6 +6,7 @@ use App\Http\Requests\StoreCourseRequest;
 use App\Http\Requests\UpdateCourseRequest;
 use App\Models\Course;
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -21,6 +22,34 @@ class CourseController extends Controller
             : $user->courses()->latest()->get();
 
         return view('courses.index', compact('courses'));
+    }
+
+    public function search(Request $request): JsonResponse
+    {
+        $search = $request->query('search', '');
+
+        $query = $request->user()->isAdmin()
+            ? Course::query()
+            : $request->user()->courses();
+
+        if ($search !== '') {
+            $query->where('name', 'like', '%'.$search.'%');
+        }
+
+        $courses = $query->latest()->get();
+
+        return response()->json([
+            'courses' => $courses->map(fn (Course $course): array => [
+                'id' => $course->id,
+                'name' => $course->name,
+                'description' => $course->description,
+                'duration' => $course->duration,
+                'fee' => $course->fee,
+                'difficulty' => $course->difficulty,
+                'is_active' => $course->is_active,
+                'can_manage' => $request->user()->isAdmin() || $request->user()->id === $course->user_id,
+            ])->values(),
+        ]);
     }
 
     public function create(): View

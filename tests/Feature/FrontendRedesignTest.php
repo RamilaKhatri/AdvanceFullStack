@@ -40,8 +40,16 @@ test('students index renders with records', function () {
     $this->get(route('students.index'))
         ->assertOk()
         ->assertSeeText('Students')
-        ->assertSeeText('Jane Doe')
-        ->assertSeeText('jane@example.com');
+        ->assertSee('student-search', false)
+        ->assertSee('student-table-body', false)
+        ->assertSee('student-pagination', false);
+
+    $this->getJson(route('students.data'))
+        ->assertOk()
+        ->assertJsonPath('current_page', 1)
+        ->assertJsonPath('last_page', 1)
+        ->assertJsonPath('students.0.name', 'Jane Doe')
+        ->assertJsonPath('students.0.email', 'jane@example.com');
 });
 
 test('students create page renders', function () {

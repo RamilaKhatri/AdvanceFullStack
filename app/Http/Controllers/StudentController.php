@@ -6,16 +6,60 @@ use App\Http\Requests\StoreStudentRequest;
 use App\Http\Requests\UpdateStudentRequest;
 use App\Models\Student;
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 
 class StudentController extends Controller
 {
     // Display all students
     public function index(): View
     {
-        $students = Student::all();
+        return view('students.index');
+    }
 
-        return view('students.index', compact('students'));
+    public function data(Request $request): JsonResponse
+    {
+        $search = trim((string) $request->query('search', ''));
+        $page = max((int) $request->query('page', 1), 1);
+        $perPage = 10;
+
+        $query = Student::query();
+
+        if ($search !== '') {
+            $query->where(function ($studentQuery) use ($search): void {
+                $studentQuery->where('name', 'like', '%'.$search.'%')
+                    ->orWhere('email', 'like', '%'.$search.'%');
+            });
+        }
+
+        $total = (clone $query)->count();
+        $lastPage = max((int) ceil($total / $perPage), 1);
+
+        if ($page > $lastPage) {
+            $page = $lastPage;
+        }
+
+        $students = $query
+            ->orderByDesc('id')
+            ->skip(($page - 1) * $perPage)
+            ->take($perPage)
+            ->get();
+
+        return response()->json([
+            'students' => $students->map(fn (Student $student): array => [
+                'id' => $student->id,
+                'name' => $student->name,
+                'email' => $student->email,
+                'phone' => $student->phone,
+                'address' => $student->address,
+                'date_of_birth' => $student->date_of_birth?->format('Y-m-d'),
+                'date_of_birth_display' => $student->date_of_birth?->format('M d, Y'),
+            ])->values(),
+            'current_page' => $page,
+            'last_page' => $lastPage,
+            'total' => $total,
+        ]);
     }
 
     // Show create student form
