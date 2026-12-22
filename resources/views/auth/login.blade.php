@@ -5,76 +5,72 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Login | Student &amp; Course Management</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body>
-<div class="auth-page">
-    <div class="auth-card">
-        <div class="auth-brand">
-            <span class="brand-mark">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H20v14.5a1.5 1.5 0 0 1-1.5 1.5H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/></svg>
+<body class="min-h-screen bg-gray-50 font-sans text-sm text-gray-800 antialiased">
+<div class="flex min-h-screen items-center justify-center px-4 py-8 sm:px-6">
+    <div class="w-full max-w-md rounded-xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
+        <div class="mb-6 flex items-center gap-3">
+            <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-blue-600 text-white shadow-sm">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H20v14.5a1.5 1.5 0 0 1-1.5 1.5H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/></svg>
             </span>
-            <span class="brand-text">
-                <strong>SCM</strong>
-                <small>Student &amp; Course Management</small>
+            <span class="flex min-w-0 flex-col">
+                <strong class="text-base font-extrabold tracking-wide text-gray-900">SCM</strong>
+                <small class="mt-0.5 text-[11px] leading-tight text-gray-500">Student &amp; Course Management</small>
             </span>
         </div>
 
-        <div class="auth-header">
-            <h1>Welcome back</h1>
-            <p>Log in to continue managing your courses.</p>
+        <div class="mb-5">
+            <h1 class="text-2xl font-extrabold tracking-tight text-gray-900">Welcome back</h1>
+            <p class="mt-1.5 text-sm text-gray-500">Log in to continue managing your courses.</p>
         </div>
 
         @if(session('success'))
-            <div class="alert alert-success" role="status">
+            <div class="mb-5 flex items-center gap-3 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm font-semibold text-green-800" role="status">
                 <span>{{ session('success') }}</span>
             </div>
         @endif
 
         @include('partials.errors')
 
-        <form action="{{ route('login') }}" method="POST">
+        <form action="{{ route('login') }}" method="POST" class="space-y-4">
             @csrf
 
-            <div class="form-group">
-                <label for="email">Email Address <span>*</span></label>
-                <input type="email" id="email" name="email" class="form-control @error('email') is-invalid @enderror" value="{{ old('email') }}" placeholder="you@example.com" required autofocus>
+            <div>
+                <label for="email" class="mb-1.5 block text-xs font-bold text-gray-700">Email Address <span class="text-red-600">*</span></label>
+                <input type="email" id="email" name="email" class="min-h-[44px] w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-gray-900 placeholder-gray-400 transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30 @error('email') border-red-400 bg-red-50/40 focus:border-red-500 focus:ring-red-500/30 @enderror" value="{{ old('email') }}" placeholder="you@example.com" required autofocus>
                 @error('email')
-                    <span class="error-text">{{ $message }}</span>
+                    <span class="mt-1 block text-xs font-medium text-red-600">{{ $message }}</span>
                 @enderror
             </div>
 
-            <div class="form-group">
-                <label for="password">Password <span>*</span></label>
-                <div class="password-field">
-                    <input type="password" id="password" name="password" class="form-control @error('password') is-invalid @enderror" placeholder="Your password" required>
-                    <button type="button" class="password-toggle" data-password-toggle aria-label="Show password" aria-pressed="false">
-                        <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                        <svg class="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/></svg>
+            <div>
+                <label for="password" class="mb-1.5 block text-xs font-bold text-gray-700">Password <span class="text-red-600">*</span></label>
+                <div class="password-field relative flex">
+                    <input type="password" id="password" name="password" class="min-h-[44px] w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 pr-11 text-sm text-gray-900 placeholder-gray-400 transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30 @error('password') border-red-400 bg-red-50/40 focus:border-red-500 focus:ring-red-500/30 @enderror" placeholder="Your password" required>
+                    <button type="button" class="password-toggle absolute right-1.5 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-lg text-gray-500 transition hover:bg-gray-100 hover:text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500" data-password-toggle aria-label="Show password" aria-pressed="false">
+                        <svg class="icon-eye h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                        <svg class="icon-eye-off hidden h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/></svg>
                     </button>
                 </div>
                 @error('password')
-                    <span class="error-text">{{ $message }}</span>
+                    <span class="mt-1 block text-xs font-medium text-red-600">{{ $message }}</span>
                 @enderror
             </div>
 
-            <div class="form-group">
-                <div class="checkbox-field">
-                    <input type="checkbox" id="remember" name="remember" value="1" {{ old('remember') ? 'checked' : '' }}>
-                    <label for="remember">Remember me</label>
-                </div>
+            <div class="flex items-center gap-2.5 py-1">
+                <input type="checkbox" id="remember" name="remember" value="1" class="h-4 w-4 cursor-pointer rounded border-gray-300 text-blue-600 accent-blue-600 focus:ring-2 focus:ring-blue-500" {{ old('remember') ? 'checked' : '' }}>
+                <label for="remember" class="cursor-pointer text-sm font-medium text-gray-700">Remember me</label>
             </div>
 
-            <div class="form-actions">
-                <button type="submit" class="btn btn-primary">Log In</button>
+            <div class="pt-2">
+                <button type="submit" class="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">Log In</button>
             </div>
         </form>
 
-        <p class="auth-switch">
+        <p class="mt-5 text-center text-sm text-gray-500">
             Don't have an account?
-            <a href="{{ route('register') }}">Register</a>
+            <a href="{{ route('register') }}" class="font-semibold text-blue-600 hover:text-blue-700 hover:underline focus:outline-none focus:ring-2 focus:ring-blue-500">Register</a>
         </p>
     </div>
 </div>

@@ -8,4 +8,4 @@
         ->implode('');
 @endphp
 
-<span {{ $attributes->merge(['class' => 'avatar']) }}>{{ strtoupper($initials ?: '?') }}</span>
+<span {{ $attributes->merge(['class' => 'grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-gray-900 text-2xl font-extrabold tracking-wide text-white']) }}>{{ strtoupper($initials ?: '?') }}</span>

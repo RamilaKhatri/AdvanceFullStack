@@ -4,14 +4,14 @@
 @section('page_heading', 'Add Course')
 
 @section('content')
-    <div class="page-header">
+    <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-            <h1>Add New Course</h1>
-            <p>Define the course details, pricing, difficulty level, and availability.</p>
+            <h1 class="text-2xl font-extrabold tracking-tight text-gray-900 sm:text-3xl">Add New Course</h1>
+            <p class="mt-1.5 text-sm text-gray-500">Define the course details, pricing, difficulty level, and availability.</p>
         </div>
-        <div class="header-actions">
-            <a href="{{ route('courses.index') }}" class="btn btn-outline">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        <div class="flex flex-wrap items-center gap-2.5">
+            <a href="{{ route('courses.index') }}" class="inline-flex w-full cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 sm:w-auto">
+                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
                 Back to Courses
             </a>
         </div>
@@ -19,79 +19,79 @@
 
     @include('partials.errors')
 
-    <form action="{{ route('courses.store') }}" method="POST" class="form-card">
+    <form action="{{ route('courses.store') }}" method="POST" class="w-full max-w-4xl rounded-xl border border-gray-200 bg-white p-5 shadow-sm sm:p-7">
         @csrf
 
-        <div class="form-section">
-            <h3>Course Information</h3>
-            <p>Fields marked with <span style="color: var(--danger);">*</span> are required.</p>
+        <div>
+            <h3 class="text-base font-bold text-gray-900">Course Information</h3>
+            <p class="mt-1 text-xs text-gray-500">Fields marked with <span class="text-red-600">*</span> are required.</p>
 
-            <div class="form-grid">
-                <div class="form-group full">
-                    <label for="name">Course Name <span>*</span></label>
-                    <input type="text" id="name" name="name" class="form-control @error('name') is-invalid @enderror" value="{{ old('name') }}" placeholder="e.g. Advanced Web Development" required autofocus>
+            <div class="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2">
+                <div class="md:col-span-2">
+                    <label for="name" class="mb-1.5 block text-xs font-bold text-gray-700">Course Name <span class="text-red-600">*</span></label>
+                    <input type="text" id="name" name="name" class="min-h-[44px] w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-gray-900 placeholder-gray-400 transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30 @error('name') border-red-400 bg-red-50/40 focus:border-red-500 focus:ring-red-500/30 @enderror" value="{{ old('name') }}" placeholder="e.g. Advanced Web Development" required autofocus>
                     @error('name')
-                        <span class="error-text">{{ $message }}</span>
+                        <span class="mt-1 block text-xs font-medium text-red-600">{{ $message }}</span>
                     @enderror
                 </div>
 
-                <div class="form-group full">
-                    <label for="description">Description</label>
-                    <textarea id="description" name="description" class="form-control @error('description') is-invalid @enderror" placeholder="Summarise what students will learn in this course...">{{ old('description') }}</textarea>
+                <div class="md:col-span-2">
+                    <label for="description" class="mb-1.5 block text-xs font-bold text-gray-700">Description</label>
+                    <textarea id="description" name="description" class="min-h-[120px] w-full resize-y rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm leading-relaxed text-gray-900 placeholder-gray-400 transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30 @error('description') border-red-400 bg-red-50/40 focus:border-red-500 focus:ring-red-500/30 @enderror" placeholder="Summarise what students will learn in this course...">{{ old('description') }}</textarea>
                     @error('description')
-                        <span class="error-text">{{ $message }}</span>
+                        <span class="mt-1 block text-xs font-medium text-red-600">{{ $message }}</span>
                     @enderror
-                    <span class="form-help">Optional. Maximum 1000 characters.</span>
+                    <span class="mt-1 block text-xs text-gray-500">Optional. Maximum 1000 characters.</span>
                 </div>
 
-                <div class="form-group">
-                    <label for="duration">Duration (Weeks) <span>*</span></label>
-                    <input type="number" id="duration" name="duration" class="form-control @error('duration') is-invalid @enderror" value="{{ old('duration') }}" placeholder="e.g. 12" min="1" required>
+                <div>
+                    <label for="duration" class="mb-1.5 block text-xs font-bold text-gray-700">Duration (Weeks) <span class="text-red-600">*</span></label>
+                    <input type="number" id="duration" name="duration" class="min-h-[44px] w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-gray-900 placeholder-gray-400 transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30 @error('duration') border-red-400 bg-red-50/40 focus:border-red-500 focus:ring-red-500/30 @enderror" value="{{ old('duration') }}" placeholder="e.g. 12" min="1" required>
                     @error('duration')
-                        <span class="error-text">{{ $message }}</span>
+                        <span class="mt-1 block text-xs font-medium text-red-600">{{ $message }}</span>
                     @enderror
                 </div>
 
-                <div class="form-group">
-                    <label for="fee">Fee <span>*</span></label>
-                    <input type="number" id="fee" name="fee" class="form-control @error('fee') is-invalid @enderror" value="{{ old('fee') }}" placeholder="e.g. 250.00" min="0" step="0.01" required>
+                <div>
+                    <label for="fee" class="mb-1.5 block text-xs font-bold text-gray-700">Fee <span class="text-red-600">*</span></label>
+                    <input type="number" id="fee" name="fee" class="min-h-[44px] w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-gray-900 placeholder-gray-400 transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30 @error('fee') border-red-400 bg-red-50/40 focus:border-red-500 focus:ring-red-500/30 @enderror" value="{{ old('fee') }}" placeholder="e.g. 250.00" min="0" step="0.01" required>
                     @error('fee')
-                        <span class="error-text">{{ $message }}</span>
+                        <span class="mt-1 block text-xs font-medium text-red-600">{{ $message }}</span>
                     @enderror
                 </div>
 
-                <div class="form-group">
-                    <label for="difficulty">Difficulty <span>*</span></label>
-                    <select id="difficulty" name="difficulty" class="form-control @error('difficulty') is-invalid @enderror" required>
+                <div>
+                    <label for="difficulty" class="mb-1.5 block text-xs font-bold text-gray-700">Difficulty <span class="text-red-600">*</span></label>
+                    <select id="difficulty" name="difficulty" class="min-h-[44px] w-full cursor-pointer rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-gray-900 transition focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30 @error('difficulty') border-red-400 bg-red-50/40 focus:border-red-500 focus:ring-red-500/30 @enderror" required>
                         <option value="Easy" {{ old('difficulty') === 'Easy' ? 'selected' : '' }}>Easy</option>
                         <option value="Medium" {{ old('difficulty') === 'Medium' ? 'selected' : '' }}>Medium</option>
                         <option value="Hard" {{ old('difficulty') === 'Hard' ? 'selected' : '' }}>Hard</option>
                     </select>
                     @error('difficulty')
-                        <span class="error-text">{{ $message }}</span>
+                        <span class="mt-1 block text-xs font-medium text-red-600">{{ $message }}</span>
                     @enderror
                 </div>
 
-                <div class="form-group">
-                    <label>Status</label>
+                <div>
+                    <label class="mb-1.5 block text-xs font-bold text-gray-700">Status</label>
                     <input type="hidden" name="is_active" value="0">
-                    <div class="checkbox-field">
-                        <input type="checkbox" id="is_active" name="is_active" value="1" {{ old('is_active', '1') == '1' ? 'checked' : '' }}>
-                        <label for="is_active">Active course</label>
+                    <div class="flex min-h-[44px] items-center gap-2.5">
+                        <input type="checkbox" id="is_active" name="is_active" value="1" class="h-4 w-4 shrink-0 cursor-pointer rounded border-gray-300 text-blue-600 accent-blue-600 focus:ring-2 focus:ring-blue-500" {{ old('is_active', '1') == '1' ? 'checked' : '' }}>
+                        <label for="is_active" class="cursor-pointer text-sm font-medium text-gray-700">Active course</label>
                     </div>
                     @error('is_active')
-                        <span class="error-text">{{ $message }}</span>
+                        <span class="mt-1 block text-xs font-medium text-red-600">{{ $message }}</span>
                     @enderror
                 </div>
             </div>
         </div>
 
-        <div class="form-actions">
-            <button type="submit" class="btn btn-primary">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>
+        <div class="mt-7 flex flex-col gap-3 border-t border-gray-200 pt-5 sm:flex-row sm:items-center">
+            <button type="submit" class="inline-flex w-full cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 sm:w-auto">
+                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>
                 Save Course
             </button>
-            <a href="{{ route('courses.index') }}" class="btn btn-outline">Cancel</a>
+            <a href="{{ route('courses.index') }}" class="inline-flex w-full cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 sm:w-auto">Cancel</a>
         </div>
     </form>
 @endsection
